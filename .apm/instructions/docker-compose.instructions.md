@@ -1,9 +1,9 @@
 ---
 alwaysApply: false
-applyTo: "**/{docker-compose,compose}.{yml,yaml},**/{docker-compose,compose}.*.{yml,yaml}"
+applyTo: "**/docker-compose.yml,**/docker-compose.yaml,**/compose.yml,**/compose.yaml,**/docker-compose.*.yml,**/docker-compose.*.yaml,**/compose.*.yml,**/compose.*.yaml"
 description: Docker Compose conventions
-globs: ["**/{docker-compose,compose}.{yml,yaml}", "**/{docker-compose,compose}.*.{yml,yaml}"]
-paths: ["**/{docker-compose,compose}.{yml,yaml}", "**/{docker-compose,compose}.*.{yml,yaml}"]
+globs: ["**/docker-compose.yml", "**/docker-compose.yaml", "**/compose.yml", "**/compose.yaml", "**/docker-compose.*.yml", "**/docker-compose.*.yaml", "**/compose.*.yml", "**/compose.*.yaml"]
+paths: ["**/docker-compose.yml", "**/docker-compose.yaml", "**/compose.yml", "**/compose.yaml", "**/docker-compose.*.yml", "**/docker-compose.*.yaml", "**/compose.*.yml", "**/compose.*.yaml"]
 trigger: glob
 ---
 
@@ -18,12 +18,11 @@ The rules in this file override all of them on any conflict.
 
 ## File
 
-- Prefer the `docker-compose.yml` filename. `compose.yml` is fine too.
-- Skip the `version:` field, removed in Compose v2.
+- Name the file `docker-compose.yml` (`compose.yml` is fine too), with no `version:` field, removed in [**Compose**](https://docs.docker.com/compose/) v2.
 
 ## Services
 
-Order the keys like this, omitting the ones you don't need:
+Order the keys like this, omitting the ones you don't need, then any other key alphabetically:
 
 1. `build` / `image`
 2. `container_name`
@@ -34,15 +33,7 @@ Order the keys like this, omitting the ones you don't need:
 7. `depends_on`
 8. `healthcheck`
 
-Put any unlisted key after these, alphabetically.
-
-## Restart policy
-
-- Set `restart: unless-stopped` on long-running services.
-- Set `restart: on-failure` on one-shot and migration containers.
-
-## Environment variables
-
+- Set `restart: unless-stopped` on long-running services, and `restart: on-failure` on one-shot and migration containers.
 - Write `environment:` in map syntax:
 
 ```yaml
@@ -53,7 +44,7 @@ environment:
 
 ## depends_on
 
-- For a long-running service, use `condition: service_healthy` when the dependent needs it ready for connections (database, broker), otherwise `condition: service_started`.
+- For a long-running service, use `condition: service_healthy` when the dependent needs it ready for connections (database, broker), and `condition: service_started` otherwise.
 - Give that service a `healthcheck:` block when its image has no native `HEALTHCHECK`.
 - Use `condition: service_completed_successfully` for a one-shot container (migration, seed, init) that must exit successfully before its dependent starts:
 

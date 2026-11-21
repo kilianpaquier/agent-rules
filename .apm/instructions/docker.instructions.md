@@ -1,9 +1,9 @@
 ---
 alwaysApply: false
-applyTo: "**/Dockerfile,**/Dockerfile.*"
+applyTo: "**/Dockerfile,**/Dockerfile.*,**/*.dockerfile,**/*.dockerfile.*"
 description: Dockerfile conventions
-globs: ["**/Dockerfile", "**/Dockerfile.*"]
-paths: ["**/Dockerfile", "**/Dockerfile.*"]
+globs: ["**/Dockerfile", "**/Dockerfile.*", "**/*.dockerfile", "**/*.dockerfile.*"]
+paths: ["**/Dockerfile", "**/Dockerfile.*", "**/*.dockerfile", "**/*.dockerfile.*"]
 trigger: glob
 ---
 
@@ -18,8 +18,7 @@ The rules in this file override all of them on any conflict.
 
 ## Stages
 
-- Always write a multi-stage build.
-- Label each stage with a comment banner and a named `AS <stage>`:
+- Write a multi-stage build, each stage under a comment banner with a named `AS <stage>`:
 
 ```dockerfile
 #############################
@@ -39,12 +38,13 @@ FROM golang:1.23.4 AS build
 - Set `WORKDIR /app` in every stage.
 - Declare `ARG` before its first use.
 - Write a multi-file `COPY` with one path per line and a `\` continuation.
-- Write `ENTRYPOINT` in JSON array syntax: `ENTRYPOINT [ "/app/binary" ]`. Prefer it over `CMD` for binaries.
-- Set a non-root `USER` in the run stage, numeric on `scratch` (`USER 65534`). Skip it on `distroless:nonroot`, already non-root.
+- Write `ENTRYPOINT` in JSON array syntax (`ENTRYPOINT [ "/app/binary" ]`), preferred over `CMD` for binaries.
+- Set a non-root `USER` in the run stage, numeric on `scratch` (`USER 65534`), and skip it on `distroless:nonroot`, already non-root.
+- Leave `WORKDIR`, `ENTRYPOINT`, `CMD` and `USER` out of an image meant to be layered onto another (*e.g.* a sandbox kit mixin).
 
 ## Labels
 
-Use the OCI image spec labels. Put `authors` and `vendor` first, then the rest alphabetically:
+Use the [**OCI**](https://opencontainers.org) image spec labels, `authors` and `vendor` first, then the rest alphabetically:
 
 ```dockerfile
 LABEL org.opencontainers.image.authors="name <email>"
@@ -60,12 +60,10 @@ LABEL org.opencontainers.image.url="..."
 
 ## Build args
 
-Declare the standard build args in the build stage:
+Declare the standard build args in the build stage, plus `ARG CGO_ENABLED=0` on a Go project:
 
 ```dockerfile
 ARG GIT_COMMIT
 ARG GIT_REF_NAME
 ARG VERSION=v0.0.0
 ```
-
-On a Go project, also declare `ARG CGO_ENABLED=0` in the build stage.

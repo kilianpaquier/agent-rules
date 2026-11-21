@@ -17,8 +17,9 @@ and an [**Agent Package Manager**](https://microsoft.github.io/apm/producer/auth
 
 ## Instructions
 
-- Global AI agent behavior (precedence, safety, scope, process, plans, design, dependencies, tools, code style, prose, responses, comments, git, commits, merge requests, environment)
-- Code (language-neutral safety, testing)
+- Global AI agent behavior (precedence, request, investigation, design, dependencies, safety, plans, review, corrections, replies, git, files and environment)
+- Code and config (design, safety, testing, comments)
+- Agent docs (AGENTS.md, rule files, skills)
 - Docker
 - Docker Compose
 - GitLab CI

@@ -1,21 +1,20 @@
 ---
 alwaysApply: false
-applyTo: "**/.gitlab-ci.{yml,yaml},**/.gitlab/**/*.{yml,yaml}"
+applyTo: "**/.gitlab-ci.yml,**/.gitlab-ci.yaml,**/.gitlab/**/*.yml,**/.gitlab/**/*.yaml"
 description: GitLab CI conventions
-globs: ["**/.gitlab-ci.{yml,yaml}", "**/.gitlab/**/*.{yml,yaml}"]
-paths: ["**/.gitlab-ci.{yml,yaml}", "**/.gitlab/**/*.{yml,yaml}"]
+globs: ["**/.gitlab-ci.yml", "**/.gitlab-ci.yaml", "**/.gitlab/**/*.yml", "**/.gitlab/**/*.yaml"]
+paths: ["**/.gitlab-ci.yml", "**/.gitlab-ci.yaml", "**/.gitlab/**/*.yml", "**/.gitlab/**/*.yaml"]
 trigger: glob
 ---
 
 # GitLab CI
 
 Follow the [**GitLab** CI/CD YAML reference](https://docs.gitlab.com/ci/yaml/)
-and the [**GitLab** CI/CD variables](https://docs.gitlab.com/ci/variables/) alongside these rules.
-These rules override them on any conflict.
+and the [**GitLab** CI/CD variables](https://docs.gitlab.com/ci/variables/) alongside these rules, which override them on any conflict.
 
 ## To Be Continuous
 
-When a job needs a tool or workflow, use a [To Be Continuous](https://gitlab.com/to-be-continuous) component:
+When a job needs a tool or workflow, use a [**To Be Continuous**](https://gitlab.com/to-be-continuous) component:
 
 1. Pick the `{component}` among `ansible`, `aws`, `azure`, `bash`, `docker`, `gcloud`, `golang`, `gradle`, `helm`, `maven`, `node`, `pre-commit`, `python`, `renovate`, `rust`, `semantic-release`, `sonar`, `terraform`.
 2. Take its `{template}`, the component name except `semrel` for `semantic-release`.
@@ -24,9 +23,7 @@ When a job needs a tool or workflow, use a [To Be Continuous](https://gitlab.com
 
 ## Includes
 
-- Use `include: - component:` for external templates, over `project:`, `remote:`, and `template:`.
-- Pass params to the component through `inputs:`.
-- Pin refs to a tag:
+- Include external templates with `include: - component:`, over `project:`, `remote:` and `template:`, passing params through `inputs:` and pinning the ref to a tag:
 
 ```yaml
 - component: gitlab.com/org/template/job@1.5.0
@@ -34,9 +31,9 @@ When a job needs a tool or workflow, use a [To Be Continuous](https://gitlab.com
     some-input: value
 ```
 
-- Use `include: - local:` only for pipeline files in the same repo.
+- Use `include: - local:` only for pipeline files in the same repository.
 
-## Job key ordering
+## Jobs
 
 Order the keys like this, omitting the ones you don't need:
 
@@ -56,22 +53,15 @@ Order the keys like this, omitting the ones you don't need:
 14. `allow_failure`
 15. `interruptible`
 
-## Jobs
-
-- Name jobs `kebab-case`, using `:` as the namespace separator (*e.g.* `semantic-release:dry-run`).
-- Set `interruptible: true` globally through `default:`. Override it with `interruptible: false` on release jobs.
-
-## Variables
-
-- Name variables `SCREAMING_SNAKE_CASE`.
-- Never hardcode secrets. Use masked or protected CI/CD variables.
+- Name jobs `kebab-case`, with `:` as the namespace separator (*e.g.* `semantic-release:dry-run`).
+- Set `interruptible: true` globally through `default:`, and `interruptible: false` on release jobs.
+- Name variables `SCREAMING_SNAKE_CASE`, and keep secrets in masked or protected CI/CD variables.
 
 ## Rules
 
 - Write `rules:` with `if`/`when` pairs, over `only:`/`except:`.
 - Block a case with an explicit `when: never`.
-- End with `when: on_success` only when the job should run in every remaining context.
-- End with `when: never` for an opt-in job (deploy, release), so it stays off in unmatched pipelines.
+- End with `when: on_success` only when the job should run in every remaining context, and with `when: never` for an opt-in job (deploy, release), so it stays off in unmatched pipelines.
 
 Always-on job, blocked on merge requests:
 

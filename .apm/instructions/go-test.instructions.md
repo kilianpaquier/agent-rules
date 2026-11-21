@@ -17,28 +17,23 @@ Follow these sources in order. A source that is missing, or too vague to settle 
 
 The rules in this file override all of them on any conflict.
 
-## Package naming
+## Package
 
-- Default to the external test package `package foo_test`.
-- Use `package foo` only when the project already does. Check existing test files first.
-- When a directory has both styles, match the file you're extending. New standalone test files default to `package foo_test`.
+- Write tests in the external package `package foo_test`.
+- Use `package foo` where the project's existing tests do, matching the file you extend when a directory has both.
 
 ## Structure
 
-- Use `t.Run("description", func(t *testing.T) { ... })` subtests for each test case.
-- Name subtests snake_case, prefixed `success_` or `error_` (*e.g.* `success_empty_input`, `error_invalid_json`).
-- Before writing a test, read a sibling `_test.go` in the same package and match its subtest order and layout.
-- When the package has no sibling `_test.go`, order every `error_` subtest first, then the `success_` ones.
-- Never introduce a table-driven test (struct slice plus range) unless asked.
-- When extending a file that already uses one, match it.
-- Use `t.Cleanup(fn)` for teardown and state restore, over `defer` in subtests.
-- Use `t.TempDir()` for file I/O (cleaned up automatically).
-- From Go 1.24 (`go` directive in `go.mod`), call `t.Context()` inside each subtest on its own `t`, never through a `ctx` built from the parent `t`.
+- Write one `t.Run("<name>", func(t *testing.T) { ... })` subtest per case, named snake_case with a `success_` or `error_` prefix (*e.g.* `success_empty_input`, `error_invalid_json`).
+- Match the subtest order and layout of a sibling `_test.go` in the package, and with none, put every `error_` subtest before the `success_` ones.
+- Add a table-driven test (struct slice plus range) only when asked or when the file already uses one.
+- Use `t.Cleanup(fn)` for teardown and state restore, and `t.TempDir()` for file I/O.
+- From Go 1.24 (`go` directive in `go.mod`), call `t.Context()` inside each subtest, on that subtest's own `t`.
 - Prefer literal fixtures (`testdata/` files, inline values) over builder helpers.
 
 ## Assertions
 
-- Match the project's existing test library. When no library is present, use the stdlib `testing` only.
+- Match the project's test library, and use the stdlib `testing` when it has none.
 - Use `require.` (or an equivalent fail-fast) for preconditions, and `assert.` for the assertions themselves.
 
 ### Example
@@ -77,7 +72,7 @@ func TestReadJSON(t *testing.T) {
 }
 ```
 
-Testify:
+[**Testify**](https://github.com/stretchr/testify):
 
 ```go
 package files_test

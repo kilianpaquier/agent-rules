@@ -9,9 +9,8 @@ trigger: glob
 
 # Shell
 
-Follow the [**Google** Shell Style Guide](https://google.github.io/styleguide/shellguide.html) alongside these rules.
-These rules override it on any conflict.
-They apply to a script run as its own process. Skip them for a sourced file (zsh plugin, rc file).
+Follow the [**Google** Shell Style Guide](https://google.github.io/styleguide/shellguide.html) alongside these rules, which override it on any conflict.
+They apply to a script run as its own process, and a sourced file (**zsh** plugin, rc file) follows its own conventions.
 
 ## Layout
 
@@ -19,63 +18,61 @@ They apply to a script run as its own process. Skip them for a sourced file (zsh
 - Declare each section's globals at its top.
 - Keep cleanup, traps, `required_command` and `main` in `Main`.
 - Write `main` as the steps of a run, one call per step.
-- Write one function per unit (a tool, a platform) with a `case` on the action, called as `<unit> <action> [args]` (*e.g.* `github release <repo> <tag>`).
-- Never write one function per action with a `case` on the units, which spreads each unit over every function.
+- Write one function per unit (a tool, a platform) with a `case` on the action, called as `<unit> <action> [args]` (*e.g.* `github release <repo> <tag>`), so each unit lives in one function.
 
 ## Portability
 
-- Default to `#!/bin/sh` (POSIX). Use `[ ]` tests and `$()` substitution, never `local`, `[[ ]]`, `((...))`, or `function`.
+- Default to `#!/bin/sh` (POSIX): `[ ]` tests and `$()` substitution, with no `local`, `[[ ]]`, `((...))` or `function`.
 - Use `#!/bin/bash` or `#!/bin/zsh` only for a feature POSIX sh lacks.
-- Make `set -e` (POSIX) or `set -eo pipefail` (bash, zsh) the first statement after the shebang.
+- Make `set -e` (POSIX) or `set -eo pipefail` (**bash**, **zsh**) the first statement after the shebang.
 - In POSIX sh, add `pipefail` only when the shell has it, as in the example.
 - Add `-u` only when an unset variable would reach a destructive command unchecked (*e.g.* `rm -rf "$dir/"`), and expand optional variables as `${2:-}` only then.
-- Without `-u`, write a plain `$var`, never an empty default (`${var:-}`), since an unset variable already expands to empty.
+- Without `-u`, write a plain `$var`, since an unset variable already expands to empty.
 
 ## Errors
 
-- Signal failure with a non-zero status, whether from a `return` or an `exit`.
-- Return 2 for a usage error, never 64 (EX_USAGE), and 1 for a failure no other code names.
-- Mirror the shell for a required command, with 127 when it's missing and 126 when it isn't executable.
-- Propagate a status your own function set (2, 126, 127, 65 to 78) with `|| return $?`, never `|| return 1`.
+- Signal failure with a non-zero status, from a `return` or an `exit`.
+- Return 2 for a usage error (not 64, EX_USAGE), and 1 for a failure no other code names.
+- Mirror the shell for a required command: 127 when it's missing, 126 when it isn't executable.
 - Use a `sysexits.h` code (65 to 78) when one names the failure (*e.g.* 66 for a missing input file, 78 for a bad config).
-- Never return 128+N outside the `INT` and `TERM` traps.
-- Call `exit` only at top level. Functions `return`.
-- `set -e` is off inside a function called from `if`, `while`, `!`, `||` or `&&`. Check each command that can fail there with `|| { error "..."; return 1; }`.
+- Propagate a status your own function set (2, 126, 127, 65 to 78) with `|| return $?`, which keeps it where `|| return 1` would lose it.
+- Return 128+N only from the `INT` and `TERM` traps.
+- Call `exit` only at top level, and `return` from functions.
+- A function called from `if`, `while`, `!`, `||` or `&&` runs with `set -e` off, so check each command that can fail there with `|| { error "..."; return 1; }`.
 - Make `error` print to stderr and return 1.
 
 ## Traps
 
-- Use `mktemp` for temp files, never a fixed `/tmp` path.
-- Keep the `EXIT` handler to cleanup only, with no `$?` and no `exit`. The shell already carries the right status.
+- Create temp files with `mktemp`.
+- Keep the `EXIT` handler to cleanup, with no `$?` and no `exit`, since the shell already carries the right status.
 - Trap `INT` with `exit 130` and `TERM` with `exit 143`, so Ctrl-C or `kill` stops the script and runs the `EXIT` cleanup once.
-- Create a temp file a background job (`&`) uses before starting the job. A subshell doesn't inherit the traps, so it can't clean the file.
+- Create a temp file a background job (`&`) uses before starting the job, since a subshell doesn't inherit the traps and can't clean it.
 
 ## CLI
 
-- Parse arguments with a `while`/`case` loop, not `getopts`, which has no `--long-option`.
-- Make `-h` print usage and succeed. Make a parse error print usage and return 2.
-- Check an option has a value before `shift 2`. Shifting past the last argument aborts a POSIX sh.
+- Parse arguments with a `while`/`case` loop, since `getopts` has no `--long-option`.
+- Make `-h` print usage and succeed, and a parse error print usage and return 2.
+- Check an option has a value before `shift 2`, since shifting past the last argument aborts a POSIX sh.
 - Check external commands with `required_command` in `main`, right after argument parsing (see the example).
-- Offer `-n, --dry-run` on a command that changes remote or shared state. Run every read step, skip only the writes.
+- Offer `-n, --dry-run` on a command that changes remote or shared state, running every read step and skipping only the writes.
 
 ## Usage
 
-- Write the usage for the user, not for the implementation.
-- Order it as `Usage:` line, one or two lines on what the command does for the user, `Arguments:`, `Examples:`, `Options:`, `Requirements:`.
-- Keep an option description to one short clause. Give its default and environment variable in that clause, never in a separate paragraph.
+- Write the usage for the user: what the command does for them.
+- Order it `Usage:` line, one or two lines on what the command does, `Arguments:`, `Examples:`, `Options:`, `Requirements:`.
+- Keep an option description to one short clause, its default and environment variable included in that clause.
 - List each command `main` checks on its own `Requirements:` line, as `- '<command>' command for <purpose>`.
 
 ## Comments
 
 - Separate the description and each field of a function header with an empty `#` line, and indent field entries by 2 spaces.
-- Document a unit action contract once, above the dispatcher or the first unit function.
-- Skip the header on unit functions that contract already covers.
+- Document a unit's action contract once, above the dispatcher or the first unit function, and skip the header on the unit functions it covers.
 
 ## Style
 
-- Leave an expansion unquoted only for deliberate word splitting, with a comment saying so.
-- Use `if` for a condition that mixes `||` and `&&`. Keep `a || b` for a single guard-or-fail line.
-- Suppress a warning only as `# shellcheck disable=SCxxxx`, never bare.
+- Quote every expansion, and leave one unquoted only for deliberate word splitting, with a comment saying so.
+- Use `if` for a condition that mixes `||` and `&&`, and keep `a || b` for a single guard-or-fail line.
+- Suppress a warning with a targeted `# shellcheck disable=SCxxxx`.
 
 ## Example
 

@@ -9,38 +9,32 @@ trigger: glob
 
 # Terraform / OpenTofu
 
-Follow the [**Terraform** style guide](https://developer.hashicorp.com/terraform/language/style) alongside these rules.
-These rules override it on any conflict.
+Follow the [**Terraform** style guide](https://developer.hashicorp.com/terraform/language/style) alongside these rules, which override it on any conflict.
 
 ## Module file layout
 
-- Give a root module these standard files: `versions.tf`, `providers.tf`, `variables.tf`, `main.tf`, `outputs.tf`.
-- Give a child module the same set minus `providers.tf`, it inherits provider config from its caller.
+- Give a root module `versions.tf`, `providers.tf`, `variables.tf`, `main.tf` and `outputs.tf`.
+- Give a child module the same set minus `providers.tf`, since it inherits provider config from its caller.
 - Declare `required_providers` in a child module's `versions.tf`.
-- Add `data_and_locals.tf` (not `locals.tf`) only when data sources and locals together take more lines than the resources in `main.tf`, otherwise keep them there.
-- Add `imports.tf` for Terraform import blocks.
+- Add `data_and_locals.tf` (not `locals.tf`) only when data sources and locals together take more lines than the resources in `main.tf`, and keep them in `main.tf` otherwise.
+- Put import blocks in `imports.tf`.
 
-## Naming
+## Naming and order
 
-- When a module holds a single resource of a type, label it `"default"`.
+- Label the single resource of a type in a module `"default"`.
+- Put `count` or `for_each` first in every block, then `source` in a module block, then the remaining args alphabetically.
 
-## Block ordering
-
-- Put `count` or `for_each` first in every block, then `source` in a module block.
-- Keep the remaining args alphabetical.
-
-## Provider blocks
+## Providers
 
 - Add the registry doc URL as a comment above each `provider` block.
 - Pin `required_version` and every provider `version` in `versions.tf`.
 
-## Variables & outputs
+## Variables and outputs
 
-- Every `variable` needs a `type` and a `description`.
-- Every `output` needs a `description`.
-- Mark sensitive inputs with `sensitive = true`.
-- Order the fields in a `variable`: `type`, `default`, `description` (then optional: `nullable`, `sensitive`, `validation`).
-- Never hardcode a value that belongs in a variable (account IDs, regions, CIDR blocks, domain names).
+- Give every `variable` a `type` and a `description`, in the order `type`, `default`, `description`, then the optional `nullable`, `sensitive`, `validation`.
+- Give every `output` a `description`.
+- Mark sensitive inputs `sensitive = true`.
+- Take account IDs, regions, CIDR blocks and domain names from variables.
 
 ## Example
 
