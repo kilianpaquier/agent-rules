@@ -1,9 +1,9 @@
 ---
 alwaysApply: false
-applyTo: "**/.gitlab-ci.yml,**/.gitlab-ci.yaml,**/.gitlab/**/*.yml,**/.gitlab/**/*.yaml"
+applyTo: "**/.gitlab-ci.yml,**/.gitlab-ci.yml.*,**/.gitlab-ci.yaml,**/.gitlab-ci.yaml.*,**/.gitlab/**/*.yml,**/.gitlab/**/*.yml.*,**/.gitlab/**/*.yaml,**/.gitlab/**/*.yaml.*"
 description: GitLab CI conventions
-globs: ["**/.gitlab-ci.yml", "**/.gitlab-ci.yaml", "**/.gitlab/**/*.yml", "**/.gitlab/**/*.yaml"]
-paths: ["**/.gitlab-ci.yml", "**/.gitlab-ci.yaml", "**/.gitlab/**/*.yml", "**/.gitlab/**/*.yaml"]
+globs: ["**/.gitlab-ci.yml", "**/.gitlab-ci.yml.*", "**/.gitlab-ci.yaml", "**/.gitlab-ci.yaml.*", "**/.gitlab/**/*.yml", "**/.gitlab/**/*.yml.*", "**/.gitlab/**/*.yaml", "**/.gitlab/**/*.yaml.*"]
+paths: ["**/.gitlab-ci.yml", "**/.gitlab-ci.yml.*", "**/.gitlab-ci.yaml", "**/.gitlab-ci.yaml.*", "**/.gitlab/**/*.yml", "**/.gitlab/**/*.yml.*", "**/.gitlab/**/*.yaml", "**/.gitlab/**/*.yaml.*"]
 trigger: glob
 ---
 

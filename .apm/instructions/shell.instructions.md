@@ -1,9 +1,9 @@
 ---
 alwaysApply: false
-applyTo: "**/*.*sh,**/bin/*"
+applyTo: "**/*.*sh,**/*.*sh.*,**/bin/*"
 description: Shell script conventions
-globs: ["**/*.*sh", "**/bin/*"]
-paths: ["**/*.*sh", "**/bin/*"]
+globs: ["**/*.*sh", "**/*.*sh.*", "**/bin/*"]
+paths: ["**/*.*sh", "**/*.*sh.*", "**/bin/*"]
 trigger: glob
 ---
 

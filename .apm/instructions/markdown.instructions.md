@@ -1,9 +1,9 @@
 ---
 alwaysApply: false
-applyTo: "**/*.md"
+applyTo: "**/*.md,**/*.md.*"
 description: Markdown file conventions
-globs: ["**/*.md"]
-paths: ["**/*.md"]
+globs: ["**/*.md", "**/*.md.*"]
+paths: ["**/*.md", "**/*.md.*"]
 trigger: glob
 ---
 

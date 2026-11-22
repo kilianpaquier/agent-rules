@@ -1,9 +1,9 @@
 ---
 alwaysApply: false
-applyTo: "**/*.ts,**/*.tsx,**/*.js,**/*.jsx,**/*.mjs"
+applyTo: "**/*.ts,**/*.ts.*,**/*.tsx,**/*.tsx.*,**/*.js,**/*.js.*,**/*.jsx,**/*.jsx.*,**/*.mjs,**/*.mjs.*"
 description: TypeScript / JavaScript conventions
-globs: ["**/*.ts", "**/*.tsx", "**/*.js", "**/*.jsx", "**/*.mjs"]
-paths: ["**/*.ts", "**/*.tsx", "**/*.js", "**/*.jsx", "**/*.mjs"]
+globs: ["**/*.ts", "**/*.ts.*", "**/*.tsx", "**/*.tsx.*", "**/*.js", "**/*.js.*", "**/*.jsx", "**/*.jsx.*", "**/*.mjs", "**/*.mjs.*"]
+paths: ["**/*.ts", "**/*.ts.*", "**/*.tsx", "**/*.tsx.*", "**/*.js", "**/*.js.*", "**/*.jsx", "**/*.jsx.*", "**/*.mjs", "**/*.mjs.*"]
 trigger: glob
 ---
 

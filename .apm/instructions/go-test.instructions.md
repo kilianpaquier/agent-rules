@@ -1,9 +1,9 @@
 ---
 alwaysApply: false
-applyTo: "**/*_test.go"
+applyTo: "**/*_test.go,**/*_test.go.*"
 description: Go test file conventions
-globs: ["**/*_test.go"]
-paths: ["**/*_test.go"]
+globs: ["**/*_test.go", "**/*_test.go.*"]
+paths: ["**/*_test.go", "**/*_test.go.*"]
 trigger: glob
 ---
 

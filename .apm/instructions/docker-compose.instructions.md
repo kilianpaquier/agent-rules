@@ -1,9 +1,9 @@
 ---
 alwaysApply: false
-applyTo: "**/docker-compose.yml,**/docker-compose.yaml,**/compose.yml,**/compose.yaml,**/docker-compose.*.yml,**/docker-compose.*.yaml,**/compose.*.yml,**/compose.*.yaml"
+applyTo: "**/docker-compose.yml,**/docker-compose.yml.*,**/docker-compose.yaml,**/docker-compose.yaml.*,**/compose.yml,**/compose.yml.*,**/compose.yaml,**/compose.yaml.*,**/docker-compose.*.yml,**/docker-compose.*.yml.*,**/docker-compose.*.yaml,**/docker-compose.*.yaml.*,**/compose.*.yml,**/compose.*.yml.*,**/compose.*.yaml,**/compose.*.yaml.*"
 description: Docker Compose conventions
-globs: ["**/docker-compose.yml", "**/docker-compose.yaml", "**/compose.yml", "**/compose.yaml", "**/docker-compose.*.yml", "**/docker-compose.*.yaml", "**/compose.*.yml", "**/compose.*.yaml"]
-paths: ["**/docker-compose.yml", "**/docker-compose.yaml", "**/compose.yml", "**/compose.yaml", "**/docker-compose.*.yml", "**/docker-compose.*.yaml", "**/compose.*.yml", "**/compose.*.yaml"]
+globs: ["**/docker-compose.yml", "**/docker-compose.yml.*", "**/docker-compose.yaml", "**/docker-compose.yaml.*", "**/compose.yml", "**/compose.yml.*", "**/compose.yaml", "**/compose.yaml.*", "**/docker-compose.*.yml", "**/docker-compose.*.yml.*", "**/docker-compose.*.yaml", "**/docker-compose.*.yaml.*", "**/compose.*.yml", "**/compose.*.yml.*", "**/compose.*.yaml", "**/compose.*.yaml.*"]
+paths: ["**/docker-compose.yml", "**/docker-compose.yml.*", "**/docker-compose.yaml", "**/docker-compose.yaml.*", "**/compose.yml", "**/compose.yml.*", "**/compose.yaml", "**/compose.yaml.*", "**/docker-compose.*.yml", "**/docker-compose.*.yml.*", "**/docker-compose.*.yaml", "**/docker-compose.*.yaml.*", "**/compose.*.yml", "**/compose.*.yml.*", "**/compose.*.yaml", "**/compose.*.yaml.*"]
 trigger: glob
 ---
 

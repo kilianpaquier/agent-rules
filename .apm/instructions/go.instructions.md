@@ -1,9 +1,9 @@
 ---
 alwaysApply: false
-applyTo: "**/*.go"
+applyTo: "**/*.go,**/*.go.*"
 description: Go file conventions
-globs: ["**/*.go"]
-paths: ["**/*.go"]
+globs: ["**/*.go", "**/*.go.*"]
+paths: ["**/*.go", "**/*.go.*"]
 trigger: glob
 ---
 

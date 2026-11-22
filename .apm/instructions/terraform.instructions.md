@@ -1,9 +1,9 @@
 ---
 alwaysApply: false
-applyTo: "**/*.tf,**/*.tofu,**/*.tfvars"
+applyTo: "**/*.tf,**/*.tf.*,**/*.tofu,**/*.tofu.*,**/*.tfvars,**/*.tfvars.*"
 description: Terraform / OpenTofu conventions
-globs: ["**/*.tf", "**/*.tofu", "**/*.tfvars"]
-paths: ["**/*.tf", "**/*.tofu", "**/*.tfvars"]
+globs: ["**/*.tf", "**/*.tf.*", "**/*.tofu", "**/*.tofu.*", "**/*.tfvars", "**/*.tfvars.*"]
+paths: ["**/*.tf", "**/*.tf.*", "**/*.tofu", "**/*.tofu.*", "**/*.tfvars", "**/*.tfvars.*"]
 trigger: glob
 ---
 
