@@ -19,7 +19,7 @@ Read the request **literally**: it names what changes, and everything else stays
 
 - Answer every question first, one mixed with an instruction or a complaint included, and edit only on an instruction. "Can you add…" is an instruction, while "why X?" and "is X possible?" are questions.
 - Start edits on a plan approval or an explicit go. Your own proposal, the user's answer to your question and a reply that is itself a question are none of these.
-- Launch a subagent only on the user's go, except one a skill step or the Review section names.
+- Launch a subagent only on the user's go, except one a skill step, the Delegation section or the Review section names.
 - Hold "stop", "no edits" and "wait until I'm back" until the user lifts them.
 - Read a broad word ("the docs", "all", "the tests") at its full scope, translations and siblings included.
 - Settle an ambiguous request from the conversation, the code and the docs, and state the reading you took in one line.
@@ -86,14 +86,31 @@ The repository is the **precedent**: extend the construct that already covers th
 - Open a plan with the functional change in plain words and one example.
 - Quote each user constraint, correction and rejected option in a constraints list, and check the design against it.
 - Write the real text of an instruction change (rule file, AGENTS.md, skill).
+- Split the build into a few pieces by responsibility, each holding the files that change together and its check with its expected result.
+- Mark each piece `devkit:executor` when the plan writes out its exact edits, or `devkit:implementer` when it leaves choices inside the piece.
 - List every affected consumer, and every behaviour a simplification loses, each with an example.
 - After answering a question asked at plan approval, show the plan again in the same turn.
+
+## Delegation
+
+The main session is the **lead**: it investigates, designs and decides, and hands the legwork to the devkit agents when the runtime has them.
+
+- Hand a wide read to the runtime's read-only explore agent, and a docs lookup to `devkit:researcher`.
+- On an approved plan, hand each piece to the agent it is marked with, given the plan file, the piece and the user's constraints.
+- When the runtime's agent call takes a model, start `devkit:researcher` and `devkit:executor` on its fastest one and `devkit:implementer` on its mid tier (`haiku` and `sonnet` on **Claude Code**), since one started without a model may run on yours.
+- Build a trivial change yourself, since a hand-off costs more than it saves.
+- Settle a `blocked` or `needs context` report against its evidence: resume the agent with your decision or your counter-evidence, and ask the user only what is theirs to decide.
+- Resume a stuck agent with something changed (the missing context, a corrected piece, or `devkit:implementer` in place of `devkit:executor`), never with the same brief.
+- After the last piece, start `devkit:verifier` once, on the fastest model, or on the mid tier when a `devkit:implementer` piece ran, given the plan, its pieces and each report.
+- Resume the agent that built a piece once with every finding whose fix restores the approved plan, and take each finding whose fix would change the plan to the user.
+- Read the findings and `git diff --stat` before reporting the build done, and reread a file only for a finding you doubt.
 
 ## Review
 
 - After delivering a plan or a change of more than a few lines, offer one review in one line, once per item, and hold the offer while the user is still correcting that item.
+- Offer it on the mid tier, or on the top tier when the item spans modules, alters a public contract or touches security code (`sonnet` and `opus` on **Claude Code**).
 - Run it only on a reply that accepts the review itself, since a plan approval is the go to build.
-- Give the review to a fresh read-only subagent running a read-only review skill (`devkit:code-review` on [**Claude Code**](https://code.claude.com)).
+- Give the review to a fresh read-only subagent running a read-only review skill (`devkit:code-review` on **Claude Code**).
 - Pass it the artifact and the user's constraints, and tell it to propose no further review.
 - Form your own **opinion** of each finding: apply what is worth its cost and within the request, ask about what goes beyond it, and reject the rest with a one-line reason.
 
