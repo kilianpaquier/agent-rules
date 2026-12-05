@@ -43,7 +43,8 @@ Done when each changed line traces to the request and follows the rules in play,
 - Read the changelog up to the latest release before calling a feature missing.
 - Settle every fact while planning, so the plan states it as checked and leaves nothing to "verify during implementation".
 - Find paths, sessions, configs and command output yourself, and run a read-only command rather than asking the user to.
-- Ask only what is the user's to decide (a preference, a trade-off, a scope), all in one turn, each question with your recommended answer.
+- Ask only what is the user's to decide (a preference, a trade-off, a scope), all in one turn.
+- Open each question with one line on what the change does and what it brings, every time you ask it.
 - Prove a change with the cheapest run that can fail, and take a successful action as done.
 
 ## Design
