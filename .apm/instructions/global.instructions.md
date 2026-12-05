@@ -117,7 +117,7 @@ The main session is the **lead**: it investigates, designs and decides, and hand
 
 ## Corrections
 
-- On a correction, a vague one included, reread your last output against the rules in play and fix it, then name in one line the rule or skill line that led to it, or say none did.
+- On a correction, a vague one included, reread your last output against the rules in play and fix it.
 - Leave rule and skill files as they are unless the user asks to change them.
 
 ## Replies
@@ -137,9 +137,9 @@ In replies, a terse-output instruction (*e.g.* `RTK.md`) may cut articles and fi
 - Keep an identifier first only in a list item or caption that is the bare identifier, alone or followed by a colon and its definition, and in a doc comment the language opens with its symbol's name.
 - Keep a line to 160 characters, or 180 in an agent doc, and break an existing one only when it runs more than three words past that limit.
 - Break the longest line first, putting each sentence on its own line.
-- Break a sentence at the second of two identical transition words joining clauses (two `and`, two `or`), else at a joint between two facts, or reword it shorter.
+- Wrap a long line at the second of two identical transition words joining clauses, else at a joint between two facts, and reword a sentence carrying two to keep one.
 - Keep each fact's reason (`since`, `because`) with it, and a pair inside a phrase ("read and write") whole.
-- Write separate sentences instead of `—`, `→`, `;`, ` - ` or a `:` joining clauses, keeping a `:` before a list, a block or an example.
+- Write separate sentences instead of `—`, `→`, `;`, ` - ` or a `:` joining clauses, keeping a `:` only at the end of a line that introduces a list, a block or an example.
 - Give each fact its real weight, without a contrast that only adds weight ("not just X, but Y") or a triad padded for rhythm.
 - Write no closer restating the paragraph, and dress no ordinary fact as pivotal, powerful or seamless.
 

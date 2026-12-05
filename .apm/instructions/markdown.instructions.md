@@ -13,12 +13,12 @@ Follow the default [**markdownlint** rules](https://github.com/DavidAnson/markdo
 
 ## Human docs
 
-Run the `doc` skill when it is available, on a README, a CONTRIBUTING or a docs page.
+Run the `devkit:doc` skill when it is available, before every edit of a README, a CONTRIBUTING or a docs page, a one-word or grammar fix included.
 
 - Write for the reader's job: what they get and what they do, leaving out internals they never touch.
 - Write paragraphs of connected sentences for reasoning and for what a thing does.
 - Keep lists for steps, requirements, limitations and other parallel items, one sentence per item and one level deep.
-- Treat an edit as an edit of the whole document: reread around the change, fold the new fact into its paragraph, and propose deleting what it makes obsolete outside the request.
+- Treat an edit as an edit of the whole document: reread around it, rewrite what you add or move to drop what the page already says, and leave the paragraphs around it as they are.
 - State no fact in the user's voice that the user didn't give.
 - Match the document's existing heading style and decoration.
 
@@ -46,7 +46,7 @@ Run the `doc` skill when it is available, on a README, a CONTRIBUTING or a docs 
 
 - Put a command the reader runs in a fenced block with its language when it spans lines or is a key step such as installation.
 - Put output or file content shown as an example in a fenced block too.
-- Link a file or a page the reader should open, with its title or file name as the link text.
+- Link a page on the words of the sentence that name its subject, never on "deep dive", "here" or "see", and never in a sentence that only points to it.
 - Write links inline as `[text](url)`, and a URL that must stay visible as `<url>`.
 
 ## Layout
