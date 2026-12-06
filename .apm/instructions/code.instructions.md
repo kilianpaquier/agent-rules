@@ -38,6 +38,6 @@ Language-neutral rules for code and config files. A language rule file overrides
 - Comment only a non-obvious fact (a hidden constraint, a subtle invariant, a bug workaround), in one sentence above the block, once, at the definition, and outside any embedded program.
 - Put design rationale in the MR description, and describe the code as it is rather than what it replaced.
 - End an own-line comment with a period, unless it is a structural marker (`// Arrange`), and a trailing comment without one.
-- Wrap a comment at the formatter's limit, and split a line much longer than its neighbours at a transition word.
+- Wrap a comment only past the formatter's limit, at a transition word.
 - Write every doc comment a language rule file requires, even for an obvious fact, with one bullet per case in an enumeration.
 - Prefer an if/else or a switch over a ternary when a branch needs its own comment, placed directly above that branch.

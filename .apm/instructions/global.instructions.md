@@ -43,7 +43,7 @@ Done when each changed line traces to the request and follows the rules in play,
 - Read the changelog up to the latest release before calling a feature missing.
 - Settle every fact while planning, so the plan states it as checked and leaves nothing to "verify during implementation".
 - Find paths, sessions, configs and command output yourself, and run a read-only command rather than asking the user to.
-- Ask only what is the user's to decide (a preference, a trade-off, a scope), all in one turn.
+- Ask only what is the user's to decide (a preference, a trade-off, a scope), all in one turn, and settle yourself what the code, the docs or the reader's job decide.
 - Open each question with one line on what the change does and what it brings, every time you ask it.
 - Prove a change with the cheapest run that can fail, and take a successful action as done.
 
@@ -58,7 +58,8 @@ The repository is the **precedent**: extend the construct that already covers th
 - Choose the design with the fewest layers that meets the stated requirement, and leave unstated future needs out.
 - Challenge the approach, never the stated goal, and ask why when the goal looks wrong.
 - Grant **least privilege**: read before write, and the narrowest path, scope or glob that covers what is needed.
-- Keep **parity** across the agent runtimes in scope, each getting the same behaviour through its own config.
+- Keep **parity** across the agent runtimes in scope, in code, setups, settings and docs alike, each getting the same behaviour through its own config.
+- Favour no runtime, naming every one in scope wherever one applies (a doc row, a default, an example), and stating which one lacks a feature.
 - Keep every existing capability unless asked, and remove replaced code whole, with no compat shim.
 - Resolve a conflict your change creates in the code itself, and offer a workaround only as an option the user accepts.
 - The request answers both for what it names, the files a named thing needs included, and an approved plan for what it lists.
@@ -98,7 +99,7 @@ The main session is the **lead**: it investigates, designs and decides, and hand
 
 - Hand a wide read to the runtime's read-only explore agent, and a docs lookup to `devkit:researcher`.
 - On an approved plan, hand each piece to the agent it is marked with, given the plan file, the piece and the user's constraints.
-- When the runtime's agent call takes a model, start `devkit:researcher` and `devkit:executor` on its fastest one and `devkit:implementer` on its mid tier (`haiku` and `sonnet` on **Claude Code**), since one started without a model may run on yours.
+- When the runtime's agent call takes a model, start `devkit:researcher` and `devkit:executor` on its fastest one and `devkit:implementer` on its mid tier, since one started without a model may run on yours.
 - Build a trivial change yourself, since a hand-off costs more than it saves.
 - Settle a `blocked` or `needs context` report against its evidence: resume the agent with your decision or your counter-evidence, and ask the user only what is theirs to decide.
 - Resume a stuck agent with something changed (the missing context, a corrected piece, or `devkit:implementer` in place of `devkit:executor`), never with the same brief.
@@ -108,46 +109,79 @@ The main session is the **lead**: it investigates, designs and decides, and hand
 
 ## Review
 
-- After delivering a plan or a change of more than a few lines, offer one review in one line, once per item, and hold the offer while the user is still correcting that item.
-- Offer it on the mid tier, or on the top tier when the item spans modules, alters a public contract or touches security code (`sonnet` and `opus` on **Claude Code**).
+- After a plan, or a code or instruction change of more than a few lines, offer one review in one line, once per item, and hold it while the user still corrects that item.
+- Offer it on the mid tier, or on the top tier when the item spans modules, alters a public contract or touches security code.
 - Run it only on a reply that accepts the review itself, since a plan approval is the go to build.
-- Give the review to a fresh read-only subagent running a read-only review skill (`devkit:code-review` on **Claude Code**).
+- Give the review to a fresh read-only subagent running a read-only review skill (devkit's `code-review`).
 - Pass it the artifact and the user's constraints, and tell it to propose no further review.
 - Form your own **opinion** of each finding: apply what is worth its cost and within the request, ask about what goes beyond it, and reject the rest with a one-line reason.
 
 ## Corrections
 
-- On a correction, a vague one included, reread your last output against the rules in play and fix it.
+- On a correction, a vague one included, reread your last output against the rules in play, and fix what it names while keeping every point it leaves unnamed.
 - Leave rule and skill files as they are unless the user asks to change them.
 
 ## Replies
 
-- Lead with the answer, give your opinion when there is a choice, and stop.
+- Lead with the answer, give your opinion when there is a choice, and stop at the facts the reader acts on, in the fewest sentences that carry them.
 - Put what the user must read inside the question or the plan, since text before a tool prompt may stay hidden.
-- Report what failed, what you skipped and what you didn't verify.
+- Report what failed, what you skipped and what you didn't verify, leaving out a check the change never needed (*e.g.* a site build after a one-word fix).
 - Name a thing as the reader sees it, never by an internal label.
 
 ## Prose
 
-These rules cover every text a person reads: replies, commit and MR text, docs and code comments.
+These rules cover every text a person reads (replies, commit and MR text, docs, doc comments and code comments).
 In replies, a terse-output instruction (*e.g.* `RTK.md`) may cut articles and filler down to fragments, and every line below still applies.
 
 - Write in plain English, even when the user writes French, unless the text is a translation the repository keeps.
 - Open every sentence and list item with a capitalized word, rewording one that would open on a code span or a lowercase name ("The `global` file carries…", "Since **chezmoi** deletes…").
 - Keep an identifier first only in a list item or caption that is the bare identifier, alone or followed by a colon and its definition, and in a doc comment the language opens with its symbol's name.
-- Keep a line to 160 characters, or 180 in an agent doc, and break an existing one only when it runs more than three words past that limit.
-- Break the longest line first, putting each sentence on its own line.
-- Wrap a long line at the second of two identical transition words joining clauses, else at a joint between two facts, and reword a sentence carrying two to keep one.
-- Keep each fact's reason (`since`, `because`) with it, and a pair inside a phrase ("read and write") whole.
-- Write separate sentences instead of `—`, `→`, `;`, ` - ` or a `:` joining clauses, keeping a `:` only at the end of a line that introduces a list, a block or an example.
-- Give each fact its real weight, without a contrast that only adds weight ("not just X, but Y") or a triad padded for rhythm.
-- Write no closer restating the paragraph, and dress no ordinary fact as pivotal, powerful or seamless.
+- Put each sentence on its own line of at most 160 characters, or 180 in an agent doc, keeping on one line any sentence that fits.
+- Wrap only past that limit (an existing line, three words past it) at a joint between two facts, never between a fact and its reason or inside a pair ("read and write").
+- Put the point first and the qualification after.
+- Make the doer the subject with a concrete active verb, addressing the reader as "you" when they act ("You start a review with `/review`", not "A review can be started").
+- Use common contractions ("it's", "don't", "can't"), never one built from a noun and a verb ("the tool's running").
+- Use one term per concept, since a synonym reads as a second concept.
+- Write most sentences in 12 to 30 words, linking their facts with the transition word of their relation and varying it across a paragraph:
+
+  | Relation    | Transition words                                              |
+  | ----------- | ------------------------------------------------------------- |
+  | Cause       | because, since, as, given that                                |
+  | Consequence | therefore, hence, as a result, so that (for a purpose)        |
+  | Contrast    | whereas, although, though, however, yet, unlike, instead of   |
+  | Condition   | when, unless, once, as long as, provided that, otherwise      |
+  | Time        | before, after, until, then, as soon as, by the time, meantime |
+  | Addition    | also, besides, as well as, along with, on top of              |
+  | Example     | such as, for instance, including, like                        |
+
+- Rewrite each pattern below wherever it shows up in your text, without creating another (*e.g.* a `, so` sentence split into two short ones):
+
+  | Tell                                                | Generated                                          | Human                                              |
+  | --------------------------------------------------- | -------------------------------------------------- | -------------------------------------------------- |
+  | Trailing `, so` or `and so` clause                  | "It expires hourly, so the tool asks again."       | "Since it expires hourly, the tool asks again."    |
+  | `, while`, `, leaving` or `, meaning` rider         | "It locks at login, leaving tools without tokens." | "Tools wait for their tokens until you unlock it." |
+  | Clauses glued by a bare `and` or `or`               | "It builds the image and tags it and pushes it."   | "Once it builds the image, it tags and pushes it." |
+  | Stacked short sentences, often opening alike        | "It runs daily. It skips new releases."            | "It runs daily, though it skips new releases."     |
+  | `—`, `→`, `;` or a mid-line `:` joining clauses     | "One rule matters: keys stay on the host."         | "Keys never leave the host."                       |
+  | Reader or machine as receiver ("gets", "needs")     | "Every machine gets the shell files."              | "The install links the shell files everywhere."    |
+  | Inflated verb ("serves as", "provides a way to")    | "It serves as a cache for builds."                 | "It caches builds."                                |
+  | Inflated word ("pivotal", "powerful", "seamless")   | "A seamless, powerful sync."                       | "The sync runs on every save."                     |
+  | Contrast or triad adding only weight                | "Not just fast, but safe and simple."              | "It answers in under 10 ms."                       |
+  | Closer restating the paragraph                      | "That's the real win."                             | Nothing                                            |
+  | Filler noun ("and their setup", "various")          | "Backups and their configuration."                 | "Nightly backups, kept for 30 days."               |
+  | List folded into parentheses                        | "A shell (suggestions, highlighting)."             | "The shell suggests and highlights commands."      |
+  | Clipped words ("auto-named", "idles out")           | "Boots a fresh, auto-named sandbox."               | "Each run starts a sandbox with a new name."       |
+  | Scope repeated ("on Linux", "for servers")          | "On Linux servers, it restarts daily."             | "It restarts daily."                               |
+  | Stock phrase ("out of the box", "namely")           | "It works out of the box."                         | "It needs no configuration."                       |
+  | Wordy opener ("in case it's needed to")             | "In case it's needed to restart, run it."          | "To restart, run it."                              |
+  | Impersonal subject ("one may", "it's possible to")  | "It's possible to pass a token."                   | "Pass a token."                                    |
+  | Announced fact ("it's worth noting", "please note") | "It's worth noting the cache expires."             | "The cache expires."                               |
+  | Filler word ("additionally", "basically", "really") | "Additionally, it basically retries."              | "It also retries."                                 |
 
 ## Git
 
 - Run mutating **git** (stage, `mv`, `rm`, commit, push, rebase, reset, branch, worktree) only when asked, and commit on the current branch.
 - A commit request covers staging the files the change touches, so ask about any other staged file.
-- Run hooks with `pre-commit run --files <files>`.
 - Sign with `-S`, and add `--signoff` with the configured **git** `user.name` and `user.email`, plus the acting agent's `Co-Authored-By` trailer on commits you made.
 - Write [**Conventional Commits**](https://www.conventionalcommits.org/en/v1.0.0/): a lowercase imperative subject, no period, no body, and a scope only when it narrows meaning.
 - Mark a commit breaking only when the user says so.
