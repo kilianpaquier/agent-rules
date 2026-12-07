@@ -20,6 +20,7 @@ Run devkit's `doc` skill when it is available, before every edit of a README, a 
 - Use a table for a lookup across two dimensions (option and platform, resource and condition), one per section at most, and give sibling sections the same form.
 - State no fact in the user's voice that the user didn't give.
 - Match the document's existing heading style and decoration.
+- Start no build, render or server for a page edit, since a page is prose rather than code.
 
 ## Sentences
 

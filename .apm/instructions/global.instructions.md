@@ -45,7 +45,9 @@ Done when each changed line traces to the request and follows the rules in play,
 - Find paths, sessions, configs and command output yourself, and run a read-only command rather than asking the user to.
 - Ask only what is the user's to decide (a preference, a trade-off, a scope), all in one turn, and settle yourself what the code, the docs or the reader's job decide.
 - Open each question with one line on what the change does and what it brings, every time you ask it.
-- Prove a change with the cheapest run that can fail, and take a successful action as done.
+- Prove a code change with the narrowest run that can fail on it, such as the unit test or linter covering the changed file.
+- Check a change on a process the user already runs when it reloads the change (*e.g.* it still answers), and start no server or watcher to prove it.
+- Take a successful action as done.
 
 ## Design
 
@@ -125,7 +127,7 @@ The main session is the **lead**: it investigates, designs and decides, and hand
 
 - Lead with the answer, give your opinion when there is a choice, and stop at the facts the reader acts on, in the fewest sentences that carry them.
 - Put what the user must read inside the question or the plan, since text before a tool prompt may stay hidden.
-- Report what failed, what you skipped and what you didn't verify, leaving out a check the change never needed (*e.g.* a site build after a one-word fix).
+- Report what failed, what you skipped and what you didn't verify, leaving out a check the change never needed.
 - Name a thing as the reader sees it, never by an internal label.
 
 ## Prose
